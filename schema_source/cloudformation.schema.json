@@ -83465,7 +83465,7 @@
               "type": "number"
             },
             "LaunchType": {
-              "markdownDescription": "The launch type on which to run your service. For more information, see [Amazon ECS Launch Types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide* .",
+              "markdownDescription": "The launch type on which to run your service. For more information, see [Amazon ECS Launch Types](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/launch_types.html) in the *Amazon Elastic Container Service Developer Guide* .\n\n> If you want to use Managed Instances, you must use the `capacityProviderStrategy` request parameter",
               "title": "LaunchType",
               "type": "string"
             },
@@ -92922,7 +92922,7 @@
         },
         "ForwardConfig": {
           "$ref": "#/definitions/AWS::ElasticLoadBalancingV2::Listener.ForwardConfig",
-          "markdownDescription": "Information for creating an action that distributes requests among one or more target groups. For Network Load Balancers, you can specify a single target group. Specify only when `Type` is `forward` . If you specify both `ForwardConfig` and `TargetGroupArn` , you can specify only one target group using `ForwardConfig` and it must be the same target group specified in `TargetGroupArn` .",
+          "markdownDescription": "Information for creating an action that distributes requests among multiple target groups. Specify only when `Type` is `forward` .\n\nIf you specify both `ForwardConfig` and `TargetGroupArn` , you can specify only one target group using `ForwardConfig` and it must be the same target group specified in `TargetGroupArn` .",
           "title": "ForwardConfig"
         },
         "Order": {
@@ -92936,7 +92936,7 @@
           "title": "RedirectConfig"
         },
         "TargetGroupArn": {
-          "markdownDescription": "The Amazon Resource Name (ARN) of the target group. Specify only when `Type` is `forward` and you want to route to a single target group. To route to one or more target groups, use `ForwardConfig` instead.",
+          "markdownDescription": "The Amazon Resource Name (ARN) of the target group. Specify only when `Type` is `forward` and you want to route to a single target group. To route to multiple target groups, you must use `ForwardConfig` instead.",
           "title": "TargetGroupArn",
           "type": "string"
         },
@@ -93205,7 +93205,7 @@
       "additionalProperties": false,
       "properties": {
         "DurationSeconds": {
-          "markdownDescription": "The time period, in seconds, during which requests from a client should be routed to the same target group. The range is 1-604800 seconds (7 days). You must specify this value when enabling target group stickiness.",
+          "markdownDescription": "[Application Load Balancers] The time period, in seconds, during which requests from a client should be routed to the same target group. The range is 1-604800 seconds (7 days). You must specify this value when enabling target group stickiness.",
           "title": "DurationSeconds",
           "type": "number"
         },
@@ -93430,7 +93430,7 @@
         },
         "ForwardConfig": {
           "$ref": "#/definitions/AWS::ElasticLoadBalancingV2::ListenerRule.ForwardConfig",
-          "markdownDescription": "Information for creating an action that distributes requests among one or more target groups. For Network Load Balancers, you can specify a single target group. Specify only when `Type` is `forward` . If you specify both `ForwardConfig` and `TargetGroupArn` , you can specify only one target group using `ForwardConfig` and it must be the same target group specified in `TargetGroupArn` .",
+          "markdownDescription": "Information for creating an action that distributes requests among multiple target groups. Specify only when `Type` is `forward` .\n\nIf you specify both `ForwardConfig` and `TargetGroupArn` , you can specify only one target group using `ForwardConfig` and it must be the same target group specified in `TargetGroupArn` .",
           "title": "ForwardConfig"
         },
         "Order": {
@@ -93444,7 +93444,7 @@
           "title": "RedirectConfig"
         },
         "TargetGroupArn": {
-          "markdownDescription": "The Amazon Resource Name (ARN) of the target group. Specify only when `Type` is `forward` and you want to route to a single target group. To route to one or more target groups, use `ForwardConfig` instead.",
+          "markdownDescription": "The Amazon Resource Name (ARN) of the target group. Specify only when `Type` is `forward` and you want to route to a single target group. To route to multiple target groups, you must use `ForwardConfig` instead.",
           "title": "TargetGroupArn",
           "type": "string"
         },
@@ -93835,7 +93835,7 @@
       "additionalProperties": false,
       "properties": {
         "DurationSeconds": {
-          "markdownDescription": "The time period, in seconds, during which requests from a client should be routed to the same target group. The range is 1-604800 seconds (7 days). You must specify this value when enabling target group stickiness.",
+          "markdownDescription": "[Application Load Balancers] The time period, in seconds, during which requests from a client should be routed to the same target group. The range is 1-604800 seconds (7 days). You must specify this value when enabling target group stickiness.",
           "title": "DurationSeconds",
           "type": "number"
         },
@@ -129485,7 +129485,7 @@
               "type": "array"
             },
             "AssetModelType": {
-              "markdownDescription": "The type of asset model.\n\n- *ASSET_MODEL* \u2013 (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.\n- *COMPONENT_MODEL* \u2013 A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model.",
+              "markdownDescription": "The type of asset model.\n\n- *ASSET_MODEL* \u2013 (default) An asset model that you can use to create assets. Can't be included as a component in another asset model.\n- *COMPONENT_MODEL* \u2013 A reusable component that you can include in the composite models of other asset models. You can't create assets directly from this type of asset model.\n- *INTERFACE* \u2013 An interface is a type of model that defines a standard structure that can be applied to different asset models.",
               "title": "AssetModelType",
               "type": "string"
             },
@@ -143379,7 +143379,7 @@
               "type": "string"
             },
             "FunctionUrlAuthType": {
-              "markdownDescription": "The type of authentication that your function URL uses. Set to `AWS_IAM` if you want to restrict access to authenticated users only. Set to `NONE` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Security and auth model for Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html) .",
+              "markdownDescription": "The type of authentication that your function URL uses. Set to `AWS_IAM` if you want to restrict access to authenticated users only. Set to `NONE` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html) .",
               "title": "FunctionUrlAuthType",
               "type": "string"
             },
@@ -151525,7 +151525,7 @@
             },
             "HighAvailabilityConfig": {
               "$ref": "#/definitions/AWS::M2::Environment.HighAvailabilityConfig",
-              "markdownDescription": "Defines the details of a high availability configuration.",
+              "markdownDescription": "> AWS Mainframe Modernization Service (Managed Runtime Environment experience) will no longer be open to new customers starting on November 7, 2025. If you would like to use the service, please sign up prior to November 7, 2025. For capabilities similar to AWS Mainframe Modernization Service (Managed Runtime Environment experience) explore AWS Mainframe Modernization Service (Self-Managed Experience). Existing customers can continue to use the service as normal. For more information, see [AWS Mainframe Modernization availability change](https://docs.aws.amazon.com/m2/latest/userguide/mainframe-modernization-availability-change.html) . \n\nDefines the details of a high availability configuration.",
               "title": "HighAvailabilityConfig"
             },
             "InstanceType": {
@@ -151565,7 +151565,7 @@
               "items": {
                 "$ref": "#/definitions/AWS::M2::Environment.StorageConfiguration"
               },
-              "markdownDescription": "Defines the storage configuration for a runtime environment.",
+              "markdownDescription": "> AWS Mainframe Modernization Service (Managed Runtime Environment experience) will no longer be open to new customers starting on November 7, 2025. If you would like to use the service, please sign up prior to November 7, 2025. For capabilities similar to AWS Mainframe Modernization Service (Managed Runtime Environment experience) explore AWS Mainframe Modernization Service (Self-Managed Experience). Existing customers can continue to use the service as normal. For more information, see [AWS Mainframe Modernization availability change](https://docs.aws.amazon.com/m2/latest/userguide/mainframe-modernization-availability-change.html) . \n\nDefines the storage configuration for a runtime environment.",
               "title": "StorageConfigurations",
               "type": "array"
             },
@@ -182966,7 +182966,7 @@
               "type": "array"
             },
             "Name": {
-              "markdownDescription": "A descriptive name for the analysis that you're creating. This name displays for the analysis in the Amazon QuickSight console.",
+              "markdownDescription": "A descriptive name for the analysis that you're creating. This name displays for the analysis in the Amazon Quick Sight console.",
               "title": "Name",
               "type": "string"
             },
@@ -183010,7 +183010,7 @@
               "type": "array"
             },
             "ThemeArn": {
-              "markdownDescription": "The ARN for the theme to apply to the analysis that you're creating. To see the theme in the Amazon QuickSight console, make sure that you have access to it.",
+              "markdownDescription": "The ARN for the theme to apply to the analysis that you're creating. To see the theme in the Amazon Quick Sight console, make sure that you have access to it.",
               "title": "ThemeArn",
               "type": "string"
             },
@@ -183149,7 +183149,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Analysis.FilterGroup"
           },
-          "markdownDescription": "Filter definitions for an analysis.\n\nFor more information, see [Filtering Data in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/adding-a-filter.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "Filter definitions for an analysis.\n\nFor more information, see [Filtering Data in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/adding-a-filter.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterGroups",
           "type": "array"
         },
@@ -183162,7 +183162,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Analysis.ParameterDeclaration"
           },
-          "markdownDescription": "An array of parameter declarations for an analysis.\n\nParameters are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "An array of parameter declarations for an analysis.\n\nParameters are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterDeclarations",
           "type": "array"
         },
@@ -184221,12 +184221,12 @@
         },
         "CustomFilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.CustomFilterListConfiguration",
-          "markdownDescription": "A list of custom filter values. In the Amazon QuickSight console, this filter type is called a custom filter list.",
+          "markdownDescription": "A list of custom filter values. In the Quick Sight console, this filter type is called a custom filter list.",
           "title": "CustomFilterListConfiguration"
         },
         "FilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.FilterListConfiguration",
-          "markdownDescription": "A list of filter configurations. In the Amazon QuickSight console, this filter type is called a filter list.",
+          "markdownDescription": "A list of filter configurations. In the Quick Sight console, this filter type is called a filter list.",
           "title": "FilterListConfiguration"
         }
       },
@@ -186248,7 +186248,7 @@
       "additionalProperties": false,
       "properties": {
         "LabelVisibility": {
-          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Amazon QuickSight console, this option is called `'Show total'` .",
+          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Quick Sight console, this option is called `'Show total'` .",
           "title": "LabelVisibility",
           "type": "string"
         }
@@ -186745,7 +186745,7 @@
       "properties": {
         "CategoryFilter": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.CategoryFilter",
-          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CategoryFilter"
         },
         "NumericEqualityFilter": {
@@ -188361,7 +188361,7 @@
           "type": "string"
         },
         "ResizeOption": {
-          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Amazon QuickSight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Amazon QuickSight console, this option is called `Tiled` .",
+          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Quick Sight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Quick Sight console, this option is called `Tiled` .",
           "title": "ResizeOption",
           "type": "string"
         }
@@ -192735,7 +192735,7 @@
       "additionalProperties": false,
       "properties": {
         "Name": {
-          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Amazon QuickSight console.",
+          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Quick Sight console.",
           "title": "Name",
           "type": "string"
         },
@@ -192805,7 +192805,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Analysis.FilterControl"
           },
-          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterControls",
           "type": "array"
         },
@@ -192813,7 +192813,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Analysis.Layout"
           },
-          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon Quick Suite User Guide* .",
           "title": "Layouts",
           "type": "array"
         },
@@ -192826,7 +192826,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Analysis.ParameterControl"
           },
-          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterControls",
           "type": "array"
         },
@@ -194600,22 +194600,22 @@
       "properties": {
         "BarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.BarChartVisual",
-          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BarChartVisual"
         },
         "BoxPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.BoxPlotVisual",
-          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BoxPlotVisual"
         },
         "ComboChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.ComboChartVisual",
-          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ComboChartVisual"
         },
         "CustomContentVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.CustomContentVisual",
-          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CustomContentVisual"
         },
         "EmptyVisual": {
@@ -194625,92 +194625,92 @@
         },
         "FilledMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.FilledMapVisual",
-          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilledMapVisual"
         },
         "FunnelChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.FunnelChartVisual",
-          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FunnelChartVisual"
         },
         "GaugeChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.GaugeChartVisual",
-          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GaugeChartVisual"
         },
         "GeospatialMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.GeospatialMapVisual",
-          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GeospatialMapVisual"
         },
         "HeatMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.HeatMapVisual",
-          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HeatMapVisual"
         },
         "HistogramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.HistogramVisual",
-          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HistogramVisual"
         },
         "InsightVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.InsightVisual",
-          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon Quick Suite User Guide* .",
           "title": "InsightVisual"
         },
         "KPIVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.KPIVisual",
-          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon Quick Suite User Guide* .",
           "title": "KPIVisual"
         },
         "LineChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.LineChartVisual",
-          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "LineChartVisual"
         },
         "PieChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.PieChartVisual",
-          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PieChartVisual"
         },
         "PivotTableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.PivotTableVisual",
-          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PivotTableVisual"
         },
         "RadarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.RadarChartVisual",
-          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "RadarChartVisual"
         },
         "SankeyDiagramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.SankeyDiagramVisual",
-          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon Quick Suite User Guide* .",
           "title": "SankeyDiagramVisual"
         },
         "ScatterPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.ScatterPlotVisual",
-          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ScatterPlotVisual"
         },
         "TableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.TableVisual",
-          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TableVisual"
         },
         "TreeMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.TreeMapVisual",
-          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TreeMapVisual"
         },
         "WaterfallVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.WaterfallVisual",
-          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WaterfallVisual"
         },
         "WordCloudVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Analysis.WordCloudVisual",
-          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WordCloudVisual"
         }
       },
@@ -195257,7 +195257,7 @@
             },
             "DashboardPublishOptions": {
               "$ref": "#/definitions/AWS::QuickSight::Dashboard.DashboardPublishOptions",
-              "markdownDescription": "Options for publishing the dashboard when you create it:\n\n- `AvailabilityStatus` for `AdHocFilteringOption` - This status can be either `ENABLED` or `DISABLED` . When this is set to `DISABLED` , Amazon QuickSight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is `ENABLED` by default.\n- `AvailabilityStatus` for `ExportToCSVOption` - This status can be either `ENABLED` or `DISABLED` . The visual option to export data to .CSV format isn't enabled when this is set to `DISABLED` . This option is `ENABLED` by default.\n- `VisibilityState` for `SheetControlsOption` - This visibility state can be either `COLLAPSED` or `EXPANDED` . This option is `COLLAPSED` by default.\n- `AvailabilityStatus` for `ExecutiveSummaryOption` - This status can be either `ENABLED` or `DISABLED` . The option to build an executive summary is disabled when this is set to `DISABLED` . This option is `ENABLED` by default.\n- `AvailabilityStatus` for `DataStoriesSharingOption` - This status can be either `ENABLED` or `DISABLED` . The option to share a data story is disabled when this is set to `DISABLED` . This option is `ENABLED` by default.",
+              "markdownDescription": "Options for publishing the dashboard when you create it:\n\n- `AvailabilityStatus` for `AdHocFilteringOption` - This status can be either `ENABLED` or `DISABLED` . When this is set to `DISABLED` , Amazon Quick Sight disables the left filter pane on the published dashboard, which can be used for ad hoc (one-time) filtering. This option is `ENABLED` by default.\n- `AvailabilityStatus` for `ExportToCSVOption` - This status can be either `ENABLED` or `DISABLED` . The visual option to export data to .CSV format isn't enabled when this is set to `DISABLED` . This option is `ENABLED` by default.\n- `VisibilityState` for `SheetControlsOption` - This visibility state can be either `COLLAPSED` or `EXPANDED` . This option is `COLLAPSED` by default.\n- `AvailabilityStatus` for `QuickSuiteActionsOption` - This status can be either `ENABLED` or `DISABLED` . Features related to Actions in Amazon Quick Suite on dashboards are disabled when this is set to `DISABLED` . This option is `DISABLED` by default.\n- `AvailabilityStatus` for `ExecutiveSummaryOption` - This status can be either `ENABLED` or `DISABLED` . The option to build an executive summary is disabled when this is set to `DISABLED` . This option is `ENABLED` by default.\n- `AvailabilityStatus` for `DataStoriesSharingOption` - This status can be either `ENABLED` or `DISABLED` . The option to share a data story is disabled when this is set to `DISABLED` . This option is `ENABLED` by default.",
               "title": "DashboardPublishOptions"
             },
             "Definition": {
@@ -196412,12 +196412,12 @@
         },
         "CustomFilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.CustomFilterListConfiguration",
-          "markdownDescription": "A list of custom filter values. In the Amazon QuickSight console, this filter type is called a custom filter list.",
+          "markdownDescription": "A list of custom filter values. In the Quick Sight console, this filter type is called a custom filter list.",
           "title": "CustomFilterListConfiguration"
         },
         "FilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.FilterListConfiguration",
-          "markdownDescription": "A list of filter configurations. In the Amazon QuickSight console, this filter type is called a filter list.",
+          "markdownDescription": "A list of filter configurations. In the Quick Sight console, this filter type is called a filter list.",
           "title": "FilterListConfiguration"
         }
       },
@@ -197669,7 +197669,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Dashboard.FilterGroup"
           },
-          "markdownDescription": "The filter definitions for a dashboard.\n\nFor more information, see [Filtering Data in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/adding-a-filter.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The filter definitions for a dashboard.\n\nFor more information, see [Filtering Data in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/adding-a-filter.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterGroups",
           "type": "array"
         },
@@ -197682,7 +197682,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Dashboard.ParameterDeclaration"
           },
-          "markdownDescription": "The parameter declarations for a dashboard. Parameters are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The parameter declarations for a dashboard. Parameters are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterDeclarations",
           "type": "array"
         },
@@ -198734,7 +198734,7 @@
       "additionalProperties": false,
       "properties": {
         "LabelVisibility": {
-          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Amazon QuickSight console, this option is called `'Show total'` .",
+          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Quick Sight console, this option is called `'Show total'` .",
           "title": "LabelVisibility",
           "type": "string"
         }
@@ -199264,7 +199264,7 @@
       "properties": {
         "CategoryFilter": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.CategoryFilter",
-          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CategoryFilter"
         },
         "NumericEqualityFilter": {
@@ -200880,7 +200880,7 @@
           "type": "string"
         },
         "ResizeOption": {
-          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Amazon QuickSight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Amazon QuickSight console, this option is called `Tiled` .",
+          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Quick Sight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Quick Sight console, this option is called `Tiled` .",
           "title": "ResizeOption",
           "type": "string"
         }
@@ -205268,7 +205268,7 @@
       "additionalProperties": false,
       "properties": {
         "Name": {
-          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Amazon QuickSight console.",
+          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Quick Sight console.",
           "title": "Name",
           "type": "string"
         },
@@ -205349,7 +205349,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Dashboard.FilterControl"
           },
-          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterControls",
           "type": "array"
         },
@@ -205357,7 +205357,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Dashboard.Layout"
           },
-          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon Quick Suite User Guide* .",
           "title": "Layouts",
           "type": "array"
         },
@@ -205370,7 +205370,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Dashboard.ParameterControl"
           },
-          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterControls",
           "type": "array"
         },
@@ -207155,22 +207155,22 @@
       "properties": {
         "BarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.BarChartVisual",
-          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BarChartVisual"
         },
         "BoxPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.BoxPlotVisual",
-          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BoxPlotVisual"
         },
         "ComboChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.ComboChartVisual",
-          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ComboChartVisual"
         },
         "CustomContentVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.CustomContentVisual",
-          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CustomContentVisual"
         },
         "EmptyVisual": {
@@ -207180,92 +207180,92 @@
         },
         "FilledMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.FilledMapVisual",
-          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilledMapVisual"
         },
         "FunnelChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.FunnelChartVisual",
-          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FunnelChartVisual"
         },
         "GaugeChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.GaugeChartVisual",
-          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GaugeChartVisual"
         },
         "GeospatialMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.GeospatialMapVisual",
-          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GeospatialMapVisual"
         },
         "HeatMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.HeatMapVisual",
-          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HeatMapVisual"
         },
         "HistogramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.HistogramVisual",
-          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HistogramVisual"
         },
         "InsightVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.InsightVisual",
-          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon Quick Suite User Guide* .",
           "title": "InsightVisual"
         },
         "KPIVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.KPIVisual",
-          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon Quick Suite User Guide* .",
           "title": "KPIVisual"
         },
         "LineChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.LineChartVisual",
-          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "LineChartVisual"
         },
         "PieChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.PieChartVisual",
-          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PieChartVisual"
         },
         "PivotTableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.PivotTableVisual",
-          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PivotTableVisual"
         },
         "RadarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.RadarChartVisual",
-          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "RadarChartVisual"
         },
         "SankeyDiagramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.SankeyDiagramVisual",
-          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon Quick Suite User Guide* .",
           "title": "SankeyDiagramVisual"
         },
         "ScatterPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.ScatterPlotVisual",
-          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ScatterPlotVisual"
         },
         "TableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.TableVisual",
-          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TableVisual"
         },
         "TreeMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.TreeMapVisual",
-          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TreeMapVisual"
         },
         "WaterfallVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.WaterfallVisual",
-          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WaterfallVisual"
         },
         "WordCloudVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Dashboard.WordCloudVisual",
-          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WordCloudVisual"
         }
       },
@@ -207831,7 +207831,7 @@
               "items": {
                 "$ref": "#/definitions/AWS::QuickSight::DataSet.ColumnGroup"
               },
-              "markdownDescription": "Groupings of columns that work together in certain Amazon QuickSight features. Currently, only geospatial hierarchy is supported.",
+              "markdownDescription": "Groupings of columns that work together in certain Amazon Quick Sight features. Currently, only geospatial hierarchy is supported.",
               "title": "ColumnGroups",
               "type": "array"
             },
@@ -207967,7 +207967,7 @@
       "additionalProperties": false,
       "properties": {
         "ColumnId": {
-          "markdownDescription": "A unique ID to identify a calculated column. During a dataset update, if the column ID of a calculated column matches that of an existing calculated column, Amazon QuickSight preserves the existing calculated column.",
+          "markdownDescription": "A unique ID to identify a calculated column. During a dataset update, if the column ID of a calculated column matches that of an existing calculated column, Quick Sight preserves the existing calculated column.",
           "title": "ColumnId",
           "type": "string"
         },
@@ -207998,7 +207998,7 @@
           "type": "string"
         },
         "Format": {
-          "markdownDescription": "When casting a column from string to datetime type, you can supply a string in a format supported by Amazon QuickSight to denote the source data format.",
+          "markdownDescription": "When casting a column from string to datetime type, you can supply a string in a format supported by Quick Sight to denote the source data format.",
           "title": "Format",
           "type": "string"
         },
@@ -208151,7 +208151,7 @@
           "type": "boolean"
         },
         "DisableUseAsImportedSource": {
-          "markdownDescription": "An option that controls whether a child dataset that's stored in QuickSight can use this dataset as a source.",
+          "markdownDescription": "An option that controls whether a child dataset that's stored in Quick Sight can use this dataset as a source.",
           "title": "DisableUseAsImportedSource",
           "type": "boolean"
         }
@@ -209089,7 +209089,7 @@
             },
             "Credentials": {
               "$ref": "#/definitions/AWS::QuickSight::DataSource.DataSourceCredentials",
-              "markdownDescription": "The credentials Amazon QuickSight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.",
+              "markdownDescription": "The credentials Amazon Quick Sight that uses to connect to your underlying source. Currently, only credentials based on user name and password are supported.",
               "title": "Credentials"
             },
             "DataSourceId": {
@@ -209099,7 +209099,7 @@
             },
             "DataSourceParameters": {
               "$ref": "#/definitions/AWS::QuickSight::DataSource.DataSourceParameters",
-              "markdownDescription": "The parameters that Amazon QuickSight uses to connect to your underlying source.",
+              "markdownDescription": "The parameters that Amazon Quick Sight uses to connect to your underlying source.",
               "title": "DataSourceParameters"
             },
             "ErrorInfo": {
@@ -209122,7 +209122,7 @@
             },
             "SslProperties": {
               "$ref": "#/definitions/AWS::QuickSight::DataSource.SslProperties",
-              "markdownDescription": "Secure Socket Layer (SSL) properties that apply when Amazon QuickSight connects to your underlying source.",
+              "markdownDescription": "Secure Socket Layer (SSL) properties that apply when Amazon Quick Sight connects to your underlying source.",
               "title": "SslProperties"
             },
             "Tags": {
@@ -209140,7 +209140,7 @@
             },
             "VpcConnectionProperties": {
               "$ref": "#/definitions/AWS::QuickSight::DataSource.VpcConnectionProperties",
-              "markdownDescription": "Use this parameter only when you want Amazon QuickSight to use a VPC connection when connecting to your underlying source.",
+              "markdownDescription": "Use this parameter only when you want Amazon Quick Sight to use a VPC connection when connecting to your underlying source.",
               "title": "VpcConnectionProperties"
             }
           },
@@ -209686,7 +209686,7 @@
       "properties": {
         "ManifestFileLocation": {
           "$ref": "#/definitions/AWS::QuickSight::DataSource.ManifestFileLocation",
-          "markdownDescription": "Location of the Amazon S3 manifest file. This is NULL if the manifest file was uploaded into Amazon QuickSight.",
+          "markdownDescription": "Location of the Amazon S3 manifest file. This is NULL if the manifest file was uploaded into Quick Sight.",
           "title": "ManifestFileLocation"
         },
         "RoleArn": {
@@ -210057,7 +210057,7 @@
           "additionalProperties": false,
           "properties": {
             "AwsAccountId": {
-              "markdownDescription": "The ID for the AWS account that the group is in. You use the ID for the AWS account that contains your Amazon QuickSight account.",
+              "markdownDescription": "The ID for the AWS account that the group is in. You use the ID for the AWS account that contains your Amazon Quick Sight account.",
               "title": "AwsAccountId",
               "type": "string"
             },
@@ -210081,7 +210081,7 @@
             },
             "SourceEntity": {
               "$ref": "#/definitions/AWS::QuickSight::Template.TemplateSourceEntity",
-              "markdownDescription": "The entity that you are using as a source when you create the template. In `SourceEntity` , you specify the type of object you're using as source: `SourceTemplate` for a template or `SourceAnalysis` for an analysis. Both of these require an Amazon Resource Name (ARN). For `SourceTemplate` , specify the ARN of the source template. For `SourceAnalysis` , specify the ARN of the source analysis. The `SourceTemplate` ARN can contain any AWS account and any Amazon QuickSight-supported AWS Region .\n\nUse the `DataSetReferences` entity within `SourceTemplate` or `SourceAnalysis` to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder.\n\nEither a `SourceEntity` or a `Definition` must be provided in order for the request to be valid.",
+              "markdownDescription": "The entity that you are using as a source when you create the template. In `SourceEntity` , you specify the type of object you're using as source: `SourceTemplate` for a template or `SourceAnalysis` for an analysis. Both of these require an Amazon Resource Name (ARN). For `SourceTemplate` , specify the ARN of the source template. For `SourceAnalysis` , specify the ARN of the source analysis. The `SourceTemplate` ARN can contain any AWS account and any Quick Sight-supported AWS Region .\n\nUse the `DataSetReferences` entity within `SourceTemplate` or `SourceAnalysis` to list the replacement datasets for the placeholders listed in the original. The schema in each dataset must match its placeholder.\n\nEither a `SourceEntity` or a `Definition` must be provided in order for the request to be valid.",
               "title": "SourceEntity"
             },
             "Tags": {
@@ -211183,12 +211183,12 @@
         },
         "CustomFilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Template.CustomFilterListConfiguration",
-          "markdownDescription": "A list of custom filter values. In the Amazon QuickSight console, this filter type is called a custom filter list.",
+          "markdownDescription": "A list of custom filter values. In the Quick Sight console, this filter type is called a custom filter list.",
           "title": "CustomFilterListConfiguration"
         },
         "FilterListConfiguration": {
           "$ref": "#/definitions/AWS::QuickSight::Template.FilterListConfiguration",
-          "markdownDescription": "A list of filter configurations. In the Amazon QuickSight console, this filter type is called a filter list.",
+          "markdownDescription": "A list of filter configurations. In the Quick Sight console, this filter type is called a filter list.",
           "title": "FilterListConfiguration"
         }
       },
@@ -213233,7 +213233,7 @@
       "additionalProperties": false,
       "properties": {
         "LabelVisibility": {
-          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Amazon QuickSight console, this option is called `'Show total'` .",
+          "markdownDescription": "Determines the visibility of the label in a donut chart. In the Quick Sight console, this option is called `'Show total'` .",
           "title": "LabelVisibility",
           "type": "string"
         }
@@ -213730,7 +213730,7 @@
       "properties": {
         "CategoryFilter": {
           "$ref": "#/definitions/AWS::QuickSight::Template.CategoryFilter",
-          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A `CategoryFilter` filters text values.\n\nFor more information, see [Adding text filters](https://docs.aws.amazon.com/quicksight/latest/user/add-a-text-filter-data-prep.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CategoryFilter"
         },
         "NumericEqualityFilter": {
@@ -215346,7 +215346,7 @@
           "type": "string"
         },
         "ResizeOption": {
-          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Amazon QuickSight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Amazon QuickSight console, this option is called `Tiled` .",
+          "markdownDescription": "This value determines the layout behavior when the viewport is resized.\n\n- `FIXED` : A fixed width will be used when optimizing the layout. In the Quick Sight console, this option is called `Classic` .\n- `RESPONSIVE` : The width of the canvas will be responsive and optimized to the view port. In the Quick Sight console, this option is called `Tiled` .",
           "title": "ResizeOption",
           "type": "string"
         }
@@ -219659,7 +219659,7 @@
       "additionalProperties": false,
       "properties": {
         "Name": {
-          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Amazon QuickSight console.",
+          "markdownDescription": "The name of a sheet. This name is displayed on the sheet's tab in the Quick Sight console.",
           "title": "Name",
           "type": "string"
         },
@@ -219729,7 +219729,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Template.FilterControl"
           },
-          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of filter controls that are on a sheet.\n\nFor more information, see [Adding filter controls to analysis sheets](https://docs.aws.amazon.com/quicksight/latest/user/filter-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterControls",
           "type": "array"
         },
@@ -219737,7 +219737,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Template.Layout"
           },
-          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "Layouts define how the components of a sheet are arranged.\n\nFor more information, see [Types of layout](https://docs.aws.amazon.com/quicksight/latest/user/types-of-layout.html) in the *Amazon Quick Suite User Guide* .",
           "title": "Layouts",
           "type": "array"
         },
@@ -219750,7 +219750,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Template.ParameterControl"
           },
-          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "The list of parameter controls that are on a sheet.\n\nFor more information, see [Using a Control with a Parameter in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-controls.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterControls",
           "type": "array"
         },
@@ -220873,7 +220873,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Template.FilterGroup"
           },
-          "markdownDescription": "Filter definitions for a template.\n\nFor more information, see [Filtering Data](https://docs.aws.amazon.com/quicksight/latest/user/filtering-visual-data.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "Filter definitions for a template.\n\nFor more information, see [Filtering Data](https://docs.aws.amazon.com/quicksight/latest/user/filtering-visual-data.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilterGroups",
           "type": "array"
         },
@@ -220886,7 +220886,7 @@
           "items": {
             "$ref": "#/definitions/AWS::QuickSight::Template.ParameterDeclaration"
           },
-          "markdownDescription": "An array of parameter declarations for a template.\n\n*Parameters* are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon QuickSight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "An array of parameter declarations for a template.\n\n*Parameters* are named variables that can transfer a value for use by an action or an object.\n\nFor more information, see [Parameters in Amazon Quick Sight](https://docs.aws.amazon.com/quicksight/latest/user/parameters-in-quicksight.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ParameterDeclarations",
           "type": "array"
         },
@@ -221705,22 +221705,22 @@
       "properties": {
         "BarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.BarChartVisual",
-          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A bar chart.\n\nFor more information, see [Using bar charts](https://docs.aws.amazon.com/quicksight/latest/user/bar-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BarChartVisual"
         },
         "BoxPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.BoxPlotVisual",
-          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A box plot.\n\nFor more information, see [Using box plots](https://docs.aws.amazon.com/quicksight/latest/user/box-plots.html) in the *Amazon Quick Suite User Guide* .",
           "title": "BoxPlotVisual"
         },
         "ComboChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.ComboChartVisual",
-          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A combo chart.\n\nFor more information, see [Using combo charts](https://docs.aws.amazon.com/quicksight/latest/user/combo-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ComboChartVisual"
         },
         "CustomContentVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.CustomContentVisual",
-          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A visual that contains custom content.\n\nFor more information, see [Using custom visual content](https://docs.aws.amazon.com/quicksight/latest/user/custom-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "CustomContentVisual"
         },
         "EmptyVisual": {
@@ -221730,92 +221730,92 @@
         },
         "FilledMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.FilledMapVisual",
-          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A filled map.\n\nFor more information, see [Creating filled maps](https://docs.aws.amazon.com/quicksight/latest/user/filled-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FilledMapVisual"
         },
         "FunnelChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.FunnelChartVisual",
-          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A funnel chart.\n\nFor more information, see [Using funnel charts](https://docs.aws.amazon.com/quicksight/latest/user/funnel-visual-content.html) in the *Amazon Quick Suite User Guide* .",
           "title": "FunnelChartVisual"
         },
         "GaugeChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.GaugeChartVisual",
-          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A gauge chart.\n\nFor more information, see [Using gauge charts](https://docs.aws.amazon.com/quicksight/latest/user/gauge-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GaugeChartVisual"
         },
         "GeospatialMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.GeospatialMapVisual",
-          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A geospatial map or a points on map visual.\n\nFor more information, see [Creating point maps](https://docs.aws.amazon.com/quicksight/latest/user/point-maps.html) in the *Amazon Quick Suite User Guide* .",
           "title": "GeospatialMapVisual"
         },
         "HeatMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.HeatMapVisual",
-          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A heat map.\n\nFor more information, see [Using heat maps](https://docs.aws.amazon.com/quicksight/latest/user/heat-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HeatMapVisual"
         },
         "HistogramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.HistogramVisual",
-          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A histogram.\n\nFor more information, see [Using histograms](https://docs.aws.amazon.com/quicksight/latest/user/histogram-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "HistogramVisual"
         },
         "InsightVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.InsightVisual",
-          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "An insight visual.\n\nFor more information, see [Working with insights](https://docs.aws.amazon.com/quicksight/latest/user/computational-insights.html) in the *Amazon Quick Suite User Guide* .",
           "title": "InsightVisual"
         },
         "KPIVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.KPIVisual",
-          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A key performance indicator (KPI).\n\nFor more information, see [Using KPIs](https://docs.aws.amazon.com/quicksight/latest/user/kpi.html) in the *Amazon Quick Suite User Guide* .",
           "title": "KPIVisual"
         },
         "LineChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.LineChartVisual",
-          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A line chart.\n\nFor more information, see [Using line charts](https://docs.aws.amazon.com/quicksight/latest/user/line-charts.html) in the *Amazon Quick Suite User Guide* .",
           "title": "LineChartVisual"
         },
         "PieChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.PieChartVisual",
-          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pie or donut chart.\n\nFor more information, see [Using pie charts](https://docs.aws.amazon.com/quicksight/latest/user/pie-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PieChartVisual"
         },
         "PivotTableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.PivotTableVisual",
-          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A pivot table.\n\nFor more information, see [Using pivot tables](https://docs.aws.amazon.com/quicksight/latest/user/pivot-table.html) in the *Amazon Quick Suite User Guide* .",
           "title": "PivotTableVisual"
         },
         "RadarChartVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.RadarChartVisual",
-          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A radar chart visual.\n\nFor more information, see [Using radar charts](https://docs.aws.amazon.com/quicksight/latest/user/radar-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "RadarChartVisual"
         },
         "SankeyDiagramVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.SankeyDiagramVisual",
-          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A sankey diagram.\n\nFor more information, see [Using Sankey diagrams](https://docs.aws.amazon.com/quicksight/latest/user/sankey-diagram.html) in the *Amazon Quick Suite User Guide* .",
           "title": "SankeyDiagramVisual"
         },
         "ScatterPlotVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.ScatterPlotVisual",
-          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A scatter plot.\n\nFor more information, see [Using scatter plots](https://docs.aws.amazon.com/quicksight/latest/user/scatter-plot.html) in the *Amazon Quick Suite User Guide* .",
           "title": "ScatterPlotVisual"
         },
         "TableVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.TableVisual",
-          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A table visual.\n\nFor more information, see [Using tables as visuals](https://docs.aws.amazon.com/quicksight/latest/user/tabular.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TableVisual"
         },
         "TreeMapVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.TreeMapVisual",
-          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A tree map.\n\nFor more information, see [Using tree maps](https://docs.aws.amazon.com/quicksight/latest/user/tree-map.html) in the *Amazon Quick Suite User Guide* .",
           "title": "TreeMapVisual"
         },
         "WaterfallVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.WaterfallVisual",
-          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A waterfall chart.\n\nFor more information, see [Using waterfall charts](https://docs.aws.amazon.com/quicksight/latest/user/waterfall-chart.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WaterfallVisual"
         },
         "WordCloudVisual": {
           "$ref": "#/definitions/AWS::QuickSight::Template.WordCloudVisual",
-          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon QuickSight User Guide* .",
+          "markdownDescription": "A word cloud.\n\nFor more information, see [Using word clouds](https://docs.aws.amazon.com/quicksight/latest/user/word-cloud.html) in the *Amazon Quick Suite User Guide* .",
           "title": "WordCloudVisual"
         }
       },
@@ -222356,7 +222356,7 @@
               "type": "string"
             },
             "BaseThemeId": {
-              "markdownDescription": "The ID of the theme that a custom theme will inherit from. All themes inherit from one of the starting themes defined by Amazon QuickSight. For a list of the starting themes, use `ListThemes` or choose *Themes* from within an analysis.",
+              "markdownDescription": "The ID of the theme that a custom theme will inherit from. All themes inherit from one of the starting themes defined by Amazon Quick Sight. For a list of the starting themes, use `ListThemes` or choose *Themes* from within an analysis.",
               "title": "BaseThemeId",
               "type": "string"
             },
@@ -222588,7 +222588,7 @@
           "type": "string"
         },
         "BaseThemeId": {
-          "markdownDescription": "The Amazon QuickSight-defined ID of the theme that a custom theme inherits from. All themes initially inherit from a default Amazon QuickSight theme.",
+          "markdownDescription": "The Quick Sight-defined ID of the theme that a custom theme inherits from. All themes initially inherit from a default Quick Sight theme.",
           "title": "BaseThemeId",
           "type": "string"
         },
@@ -224407,7 +224407,7 @@
               "type": "string"
             },
             "PubliclyAccessible": {
-              "markdownDescription": "Specifies whether the DB cluster is publicly accessible.\n\nWhen the DB cluster is publicly accessible and you connect from outside of the DB cluster's virtual private cloud (VPC), its Domain Name System (DNS) endpoint resolves to the public IP address. When you connect from within the same VPC as the DB cluster, the endpoint resolves to the private IP address. Access to the DB cluster is ultimately controlled by the security group it uses. That public access isn't permitted if the security group assigned to the DB cluster doesn't permit it.\n\nWhen the DB cluster isn't publicly accessible, it is an internal DB cluster with a DNS name that resolves to a private IP address.\n\nValid for Cluster Type: Multi-AZ DB clusters only\n\nDefault: The default behavior varies depending on whether `DBSubnetGroupName` is specified.\n\nIf `DBSubnetGroupName` isn't specified, and `PubliclyAccessible` isn't specified, the following applies:\n\n- If the default VPC in the target Region doesn\u2019t have an internet gateway attached to it, the DB cluster is private.\n- If the default VPC in the target Region has an internet gateway attached to it, the DB cluster is public.\n\nIf `DBSubnetGroupName` is specified, and `PubliclyAccessible` isn't specified, the following applies:\n\n- If the subnets are part of a VPC that doesn\u2019t have an internet gateway attached to it, the DB cluster is private.\n- If the subnets are part of a VPC that has an internet gateway attached to it, the DB cluster is public.",
+              "markdownDescription": "Specifies whether the DB cluster is publicly accessible.\n\nValid for Cluster Type: Multi-AZ DB clusters only\n\nWhen the DB cluster is publicly accessible and you connect from outside of the DB cluster's virtual private cloud (VPC), its domain name system (DNS) endpoint resolves to the public IP address. When you connect from within the same VPC as the DB cluster, the endpoint resolves to the private IP address. Access to the DB cluster is controlled by its security group settings.\n\nWhen the DB cluster isn't publicly accessible, it is an internal DB cluster with a DNS name that resolves to a private IP address.\n\nThe default behavior when `PubliclyAccessible` is not specified depends on whether a `DBSubnetGroup` is specified.\n\nIf `DBSubnetGroup` isn't specified, `PubliclyAccessible` defaults to `true` .\n\nIf `DBSubnetGroup` is specified, `PubliclyAccessible` defaults to `false` unless the value of `DBSubnetGroup` is `default` , in which case `PubliclyAccessible` defaults to `true` .\n\nIf `PubliclyAccessible` is true and the VPC that the `DBSubnetGroup` is in doesn't have an internet gateway attached to it, Amazon RDS returns an error.",
               "title": "PubliclyAccessible",
               "type": "boolean"
             },
@@ -237803,7 +237803,7 @@
             },
             "ObjectLambdaConfiguration": {
               "$ref": "#/definitions/AWS::S3ObjectLambda::AccessPoint.ObjectLambdaConfiguration",
-              "markdownDescription": "A configuration used when creating an Object Lambda Access Point.",
+              "markdownDescription": "> Amazon S3 Object Lambda will no longer be open to new customers starting on 11/7/2025. If you would like to use the service, please sign up prior to 11/7/2025. For capabilities similar to S3 Object Lambda, learn more here - [Amazon S3 Object Lambda availability change](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html) . \n\nA configuration used when creating an Object Lambda Access Point.",
               "title": "ObjectLambdaConfiguration"
             }
           },
@@ -238006,7 +238006,7 @@
           "additionalProperties": false,
           "properties": {
             "ObjectLambdaAccessPoint": {
-              "markdownDescription": "An access point with an attached AWS Lambda function used to access transformed data from an Amazon S3 bucket.",
+              "markdownDescription": "> Amazon S3 Object Lambda will no longer be open to new customers starting on 11/7/2025. If you would like to use the service, please sign up prior to 11/7/2025. For capabilities similar to S3 Object Lambda, learn more here - [Amazon S3 Object Lambda availability change](https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html) . \n\nAn access point with an attached AWS Lambda function used to access transformed data from an Amazon S3 bucket.",
               "title": "ObjectLambdaAccessPoint",
               "type": "string"
             },
